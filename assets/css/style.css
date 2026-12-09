@@ -400,6 +400,7 @@ input:invalid:not(:placeholder-shown) { border-color: var(--down); }
 
 .conditional-field { margin-top: 14px; animation: fadeIn 0.25s var(--ease) both; }
 .inline-fields { display: flex; gap: 14px; flex-wrap: wrap; }
+.inline-fields[hidden] { display: none; }
 .inline-fields > div { flex: 1 1 140px; }
 
 /* ===== Progress stepper ===== */
