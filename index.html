@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Equity Research Copilot — Niranjan Desai</title>
+<meta name="description" content="A free RAG assistant for NSE/BSE annual reports: Q&A, financial tables, red-flag scanning, sentiment analysis, and a full 3-statement financial model + DCF — run live on GitHub Actions' free infrastructure." />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="disclaimer-bar">
+  <span class="disclaimer-icon">⚠️</span>
+  <span>Educational project only. Nothing here is investment advice. Outputs come from an AI pipeline and may contain errors — verify anything important against the primary source.</span>
+</div>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="dot"></span>
+    <span class="brand-text">Equity Research Copilot</span>
+  </div>
+  <a class="header-back" href="https://nnd1106.github.io/#finance">← All projects</a>
+</header>
+
+<main id="main-content">
+  <section class="hero">
+    <p class="eyebrow">RAG Assistant · Financial Modeling · Sentiment Analysis</p>
+    <h1>Read annual reports like an analyst, in minutes.</h1>
+    <p class="tagline">
+      Paste an NSE/BSE-listed company below. This tool fetches its annual report, extracts the
+      financial tables, scans for red flags, runs a sentiment ensemble over the MD&amp;A, and
+      (in Financial Model mode) builds a full linked 3-statement model with a DCF valuation —
+      entirely with free, open models.
+    </p>
+
+    <ul class="how-it-works">
+      <li><span class="step-num">1</span><span class="step-label">Pick a mode &amp; company</span><span class="step-detail">Ticker or name</span></li>
+      <li class="how-arrow">→</li>
+      <li><span class="step-num">2</span><span class="step-label">Runs on GitHub Actions</span><span class="step-detail">Free, ~7GB RAM server</span></li>
+      <li class="how-arrow">→</li>
+      <li><span class="step-num">3</span><span class="step-label">Read &amp; download results</span><span class="step-detail">Markdown + Excel</span></li>
+    </ul>
+  </section>
+
+  <section class="lab-card">
+    <form id="run-form">
+      <span class="field-label">What do you want to run?</span>
+      <div class="mode-grid" role="radiogroup" aria-label="Analysis mode">
+        <label class="mode-option">
+          <input type="radio" name="mode" value="single" checked />
+          <span class="mode-card">
+            <span class="mode-title">Single report</span>
+            <span class="mode-desc">Full analysis + optional Q&amp;A on one annual report</span>
+          </span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="mode" value="multiyear" />
+          <span class="mode-card">
+            <span class="mode-title">Multi-year</span>
+            <span class="mode-desc">Trend analysis across several years of filings</span>
+          </span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="mode" value="peer" />
+          <span class="mode-card">
+            <span class="mode-title">Peer comparison</span>
+            <span class="mode-desc">Benchmark against sector peers</span>
+          </span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="mode" value="model" />
+          <span class="mode-card">
+            <span class="mode-title">Financial model</span>
+            <span class="mode-desc">3-statement model, DCF, comps &amp; dashboard (no LLM — fastest mode)</span>
+          </span>
+        </label>
+      </div>
+
+      <span class="field-label">Company name or ticker</span>
+      <div class="ticker-input-wrap">
+        <input type="text" id="company-input" placeholder="e.g. TVS Motor Company, or TVSMOTOR" autocomplete="off" required />
+        <button type="submit" class="btn primary run-btn" id="run-btn">
+          <span class="btn-label">Run analysis</span>
+          <span class="btn-spinner"></span>
+        </button>
+      </div>
+      <p class="field-hint">
+        Enter either a company name or an NSE/BSE ticker — not both. The tool figures out which one you typed.
+      </p>
+
+      <div class="conditional-field" id="question-field">
+        <span class="field-label small">Optional question</span>
+        <input type="text" id="question-input" placeholder="e.g. What are the main revenue drivers this year?" />
+      </div>
+
+      <div class="conditional-field inline-fields" id="years-field" hidden>
+        <div>
+          <span class="field-label small">Years of filings to fetch</span>
+          <input type="text" id="years-input" value="2" />
+        </div>
+      </div>
+
+      <div class="conditional-field inline-fields" id="peers-field" hidden>
+        <div>
+          <span class="field-label small">Number of peers to compare</span>
+          <input type="text" id="peers-input" value="2" />
+        </div>
+      </div>
+
+      <p class="limitation-note">
+        Auto-fetches reports via screener.in, which reliably covers main-board NSE/BSE companies.
+        It will fail for small-cap or obscure tickers screener.in doesn't list.
+      </p>
+
+      <p class="status-line" id="status-line" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="progress-card" id="progress-card" hidden>
+    <h3>Running on GitHub Actions…</h3>
+    <div class="progress-steps">
+      <div class="progress-step" data-step="queued">
+        <div class="progress-dot">1</div>
+        <div class="progress-step-label">Queued</div>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-step="running">
+        <div class="progress-dot">2</div>
+        <div class="progress-step-label">Running analysis</div>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-step="done">
+        <div class="progress-dot">3</div>
+        <div class="progress-step-label">Done</div>
+      </div>
+    </div>
+    <p class="progress-meta" id="progress-meta">Starting up…</p>
+    <p class="progress-meta">This is a real AI pipeline on a free server, not a cached demo — a single report typically takes several minutes. Multi-year and peer modes repeat it 2–3x.</p>
+  </section>
+
+  <section class="results" id="results" hidden>
+    <div class="snapshot-card">
+      <div class="snapshot-head">
+        <h2 id="result-title">Results</h2>
+      </div>
+      <a class="run-link" id="run-link" href="#" target="_blank" rel="noopener">View the raw GitHub Actions run →</a>
+    </div>
+
+    <div id="md-select-wrap" class="md-select" hidden>
+      <span class="field-label small">Document</span>
+      <select id="md-select"></select>
+    </div>
+    <div class="md-content" id="md-content"></div>
+
+    <div id="files-wrap" hidden style="margin-top: 20px;">
+      <h3>Downloads</h3>
+      <ul class="file-list" id="file-list"></ul>
+    </div>
+  </section>
+
+  <div class="error-card" id="error-card" hidden></div>
+</main>
+
+<footer class="footer-note">
+  <p class="footer-disclaimer">
+    This tool is a personal, educational project. It is not a registered investment adviser and
+    nothing it produces — text, tables, sentiment scores, or financial models — is investment
+    advice or a recommendation to buy or sell any security. All figures are generated by an
+    automated pipeline (table extraction models, a small open-source LLM, and a sentiment
+    ensemble) and may contain errors, omissions, or hallucinated numbers. Always verify against
+    the company's actual filings before relying on anything here. The underlying code runs on
+    GitHub Actions' free hosted runners; no payment information is collected and nothing you
+    submit is stored beyond what's needed to run and display one analysis.
+  </p>
+  <div class="footer-links">
+    <a href="https://github.com/Nnd1106/equity-research-copilot" target="_blank" rel="noopener">Source code</a>
+    <a href="https://nnd1106.github.io/">Portfolio home</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
