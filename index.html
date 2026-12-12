@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Equity Research Copilot — Niranjan Desai</title>
-<meta name="description" content="A free RAG assistant for NSE/BSE annual reports: Q&A, financial tables, red-flag scanning, sentiment analysis, and a full 3-statement financial model + DCF — run live on GitHub Actions' free infrastructure." />
+<title>Equity Research Copilot · Niranjan Desai</title>
+<meta name="description" content="A free RAG assistant for NSE/BSE annual reports: Q&A, financial tables, red-flag scanning, sentiment analysis, and a full 3-statement financial model + DCF · run live on GitHub Actions' free infrastructure." />
 <link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="workspace.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <div class="disclaimer-bar">
   <span class="disclaimer-icon">⚠️</span>
-  <span>Educational project only. Nothing here is investment advice. Outputs come from an AI pipeline and may contain errors — verify anything important against the primary source.</span>
+  <span>Educational project only. Nothing here is investment advice. Outputs come from an AI pipeline and may contain errors · verify anything important against the primary source.</span>
 </div>
 
 <header class="app-header">
@@ -20,24 +21,19 @@
     <span class="dot"></span>
     <span class="brand-text">Equity Research Copilot</span>
   </div>
-  <a class="header-back" href="https://nnd1106.github.io/#finance">← All projects</a>
+  <a class="header-back" href="/#finance">← All projects</a>
 </header>
 
 <main id="main-content">
   <section class="hero">
-    <p class="eyebrow">RAG Assistant · Financial Modeling · Sentiment Analysis</p>
-    <h1>Read annual reports like an analyst, in minutes.</h1>
-    <p class="tagline">
-      Paste an NSE/BSE-listed company below. This tool fetches its annual report, extracts the
-      financial tables, scans for red flags, runs a sentiment ensemble over the MD&amp;A, and
-      (in Financial Model mode) builds a full linked 3-statement model with a DCF valuation —
-      entirely with free, open models.
-    </p>
+    <p class="eyebrow">Equity Research Copilot</p>
+    <h1>Explore an annual report</h1>
+    <p class="tagline">Enter an Indian company or ticker to review financial tables, flag risks or ask a question about the filing. Choose Financial model for linked statements and a DCF.</p>
 
     <ul class="how-it-works">
       <li><span class="step-num">1</span><span class="step-label">Pick a mode &amp; company</span><span class="step-detail">Ticker or name</span></li>
       <li class="how-arrow">→</li>
-      <li><span class="step-num">2</span><span class="step-label">Runs on GitHub Actions</span><span class="step-detail">Free, ~7GB RAM server</span></li>
+      <li><span class="step-num">2</span><span class="step-label">Runs on GitHub Actions</span><span class="step-detail">Processing takes time</span></li>
       <li class="how-arrow">→</li>
       <li><span class="step-num">3</span><span class="step-label">Read &amp; download results</span><span class="step-detail">Markdown + Excel</span></li>
     </ul>
@@ -72,7 +68,7 @@
           <input type="radio" name="mode" value="model" />
           <span class="mode-card">
             <span class="mode-title">Financial model</span>
-            <span class="mode-desc">3-statement model, DCF, comps &amp; dashboard (no LLM — fastest mode)</span>
+            <span class="mode-desc">3-statement model, DCF, comps &amp; dashboard (no LLM · fastest mode)</span>
           </span>
         </label>
       </div>
@@ -86,7 +82,7 @@
         </button>
       </div>
       <p class="field-hint">
-        Enter either a company name or an NSE/BSE ticker — not both. The tool figures out which one you typed.
+        Use a company name or an NSE/BSE ticker.
       </p>
 
       <div class="conditional-field" id="question-field">
@@ -136,7 +132,7 @@
       </div>
     </div>
     <p class="progress-meta" id="progress-meta">Starting up…</p>
-    <p class="progress-meta">This is a real AI pipeline on a free server, not a cached demo — a single report typically takes several minutes. Multi-year and peer modes repeat it 2–3x.</p>
+    <p class="progress-meta">This is a real AI pipeline on a free server, not a cached demo · a single report typically takes several minutes. Multi-year and peer modes repeat it 2–3x.</p>
   </section>
 
   <section class="results" id="results" hidden>
@@ -165,7 +161,7 @@
 <footer class="footer-note">
   <p class="footer-disclaimer">
     This tool is a personal, educational project. It is not a registered investment adviser and
-    nothing it produces — text, tables, sentiment scores, or financial models — is investment
+    nothing it produces · text, tables, sentiment scores, or financial models · is investment
     advice or a recommendation to buy or sell any security. All figures are generated by an
     automated pipeline (table extraction models, a small open-source LLM, and a sentiment
     ensemble) and may contain errors, omissions, or hallucinated numbers. Always verify against
@@ -175,7 +171,7 @@
   </p>
   <div class="footer-links">
     <a href="https://github.com/Nnd1106/equity-research-copilot" target="_blank" rel="noopener">Source code</a>
-    <a href="https://nnd1106.github.io/">Portfolio home</a>
+    <a href="/">Portfolio home</a>
   </div>
 </footer>
 
